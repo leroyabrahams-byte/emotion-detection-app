@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Emotion Detection</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 700px;
+            margin: 50px auto;
+            padding: 0 20px;
+            background-color: #f5f5f5;
+        }
+        h1 { color: #333; }
+        textarea {
+            width: 100%;
+            padding: 10px;
+            font-size: 14px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            box-sizing: border-box;
+            resize: vertical;
+        }
+        button {
+            margin-top: 10px;
+            padding: 10px 20px;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+        button:hover { background-color: #0056b3; }
+        #result {
+            margin-top: 20px;
+            padding: 15px;
+            background-color: #fff;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            min-height: 50px;
+            font-size: 14px;
+            color: #333;
+        }
+    </style>
+</head>
+<body>
+    <h1>Emotion Detection App</h1>
+    <p>Enter text below to analyse its emotional content.</p>
+    <textarea id="textToAnalyse" rows="5" placeholder="Type your text here..."></textarea>
+    <br>
+    <button onclick="analyseEmotion()">Analyse Emotion</button>
+    <div id="result">Results will appear here.</div>
+
+    <script>
+        function analyseEmotion() {
+            const text = document.getElementById("textToAnalyse").value;
+            const resultDiv = document.getElementById("result");
+
+            if (!text.trim()) {
+                resultDiv.textContent = "Please enter some text to analyse.";
+                return;
+            }
+
+            resultDiv.textContent = "Analysing...";
+
+            fetch("/emotionDetector?textToAnalyse=" + encodeURIComponent(text))
+                .then(response => response.text())
+                .then(data => { resultDiv.textContent = data; })
+                .catch(() => { resultDiv.textContent = "An error occurred. Please try again."; });
+        }
+    </script>
+</body>
+</html>
